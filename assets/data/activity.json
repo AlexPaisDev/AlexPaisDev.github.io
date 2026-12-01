@@ -1,10 +1,10 @@
 {
  "user": "AlexPaisDev",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "stats": {
-  "year": 113,
-  "streak": 0,
-  "activeDays": 26,
+  "year": 120,
+  "streak": 1,
+  "activeDays": 27,
   "best": 22
  },
  "calendar": [
@@ -715,9 +715,25 @@
   {
    "date": "2026-11-30",
    "count": 0
+  },
+  {
+   "date": "2026-12-01",
+   "count": 7
   }
  ],
  "notes": [
+  {
+   "repo": "ipixel",
+   "date": "2026-12-01",
+   "message": "Support running as a bundled Windows .exe and document the download",
+   "url": "https://github.com/AlexPaisDev/ipixel/commit/2fb83ee8c2b36b3c3804c66eb29bf391c4872045"
+  },
+  {
+   "repo": "ipixel",
+   "date": "2026-12-01",
+   "message": "Add screenshots and demo GIFs to README",
+   "url": "https://github.com/AlexPaisDev/ipixel/commit/6a9bafe7fba30ba78df16975d5052eda37181059"
+  },
   {
    "repo": "AlexPaisDev.github.io",
    "date": "2026-11-23",
@@ -741,18 +757,6 @@
    "date": "2026-11-16",
    "message": "Add tasks, export and reporting (Research phase 6)",
    "url": "https://github.com/AlexPaisDev/CustomHomePage/commit/82fd64c14b9dee7e95598fe5f673e8949671a978"
-  },
-  {
-   "repo": "AlexPaisDev.github.io",
-   "date": "2026-11-14",
-   "message": "Rebuild site as a two-sided pixel portfolio (data & software)",
-   "url": "https://github.com/AlexPaisDev/AlexPaisDev.github.io/commit/514f1e1b855e67760171acceeb46b8c7a7de51c2"
-  },
-  {
-   "repo": "claude-usage-buddy",
-   "date": "2026-11-13",
-   "message": "Claude Usage Buddy: usage widget with the Avalon guardian and Clawd",
-   "url": "https://github.com/AlexPaisDev/claude-usage-buddy/commit/a4263840af9889177b200c4d4370bef1d5af8994"
   }
  ]
 }
