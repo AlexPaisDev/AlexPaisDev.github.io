@@ -514,9 +514,14 @@
       const cal = $('#nt-cal');
       cal.setAttribute('aria-label', `${calendar.reduce((s, d) => s + d.count, 0)} ${word}, ${t('notes.weeks', 'last 26 weeks')}`);
       cal.innerHTML = calendar.map(d => `<i class="l${level(d.count)}" title="${d.date}: ${d.count} ${word}"></i>`).join('');
-      $('#nt-list').innerHTML = list.slice(0, 4).map(n =>
-        `<li><a href="${esc(n.url)}" target="_blank" rel="noopener"><span class="ver">v${n.date.slice(2).replace(/-/g, '.')}</span>` +
-        `<b>${esc(n.repo)}</b><span class="msg">${esc(n.message)}</span></a></li>`).join('');
+      // private repos link to their page on this site; a release shows its version ("v2.8") in gold
+      $('#nt-list').innerHTML = list.slice(0, 4).map(n => {
+        const external = /^https?:/.test(n.url);
+        const attrs = (external ? ' target="_blank" rel="noopener"' : '') + (n.private ? ` title="${esc(t('notes.private', 'Private repository: see it in the Arcade'))}"` : '');
+        const tag = n.version ? `v${n.version}` : `v${n.date.slice(2).replace(/-/g, '.')}`;
+        return `<li><a href="${esc(n.url)}"${attrs}><span class="ver${n.version ? ' ver-rel' : ''}">${esc(tag)}</span>` +
+          `<b>${esc(n.repo)}</b><span class="msg">${esc(n.message)}</span></a></li>`;
+      }).join('');
       notes.hidden = false;
     }
     fetch('assets/data/activity.json', { cache: 'no-cache' })

@@ -21,6 +21,9 @@ jobs:
       - name: Collect activity
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: a fine-grained read-only token for private repos (see the README).
+          # Without it, the private repos' notes from the last run are kept.
+          PRIVATE_REPOS_TOKEN: ${{ secrets.PRIVATE_REPOS_TOKEN }}
         run: python tools/github_activity.py
       - name: Commit if it changed
         run: |

@@ -21,4 +21,5 @@ window.I18N_PT = Object.assign(window.I18N_PT || {}, {
   'notes.updated': 'atualizado a',
   'notes.contribs': 'contribuições',
   'notes.weeks': 'últimas 26 semanas',
+  'notes.private': 'Repositório privado: vê-o na Arcada',
 });

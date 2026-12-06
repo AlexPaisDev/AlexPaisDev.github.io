@@ -65,7 +65,14 @@ cv-source/              editable .docx copies of the CVs (made by build_cvs.py, 
 
 **Pixel icons.** Use `<span class="px-ic" data-px="disk"></span>`. Available: `monitor`, `chip`, `medal`, `cart`, `server`, `ship`, `mail`, `disk`, `book`. They're drawn letter by letter in `ICONS` inside `site.js`, so you can edit a row or add a new icon there.
 
-**Patch notes (start page).** The panel at the bottom of the start page shows your GitHub contribution calendar (last 26 weeks), a level with an XP bar (XP = contributions in the last year, one level per 50) and your latest commits. It reads `assets/data/activity.json`, which a GitHub Action refreshes every day. To refresh it by hand, run `python tools/github_activity.py`, or start the *Update GitHub activity* workflow from the repository's Actions tab. Only public repositories appear.
+**Patch notes (start page).** The panel at the bottom of the start page shows your GitHub contribution calendar (last 26 weeks), a level with an XP bar (XP = contributions in the last year, one level per 50) and your latest commits, two per project at most. It reads `assets/data/activity.json`, which a GitHub Action refreshes every day. To refresh it by hand, run `python tools/github_activity.py`, or start the *Update GitHub activity* workflow from the repository's Actions tab.
+
+Private projects (listed in `PRIVATE_REPOS` at the top of `tools/github_activity.py`, today only Avalon OS) show up too, with their version as a gold tag (`v2.8`, taken from a commit title ending in `(2.8)`) and a link to the Arcade instead of the code. Commits mentioning a word in that repo's `hide` list never appear. The Action can only read a private repo with a token, so set one up once:
+
+1. On GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Under *Repository access* choose **Only select repositories** and pick `avalon-os`. Under *Permissions → Repository permissions* set **Contents: Read-only** (Metadata read-only is added automatically). Pick an expiry and copy the token.
+2. In this repository: **Settings → Secrets and variables → Actions → New repository secret**, name it `PRIVATE_REPOS_TOKEN`, and paste the token.
+
+Without the token, the Action keeps the private notes it already has. On your own computer you can update them from a local clone instead: `python tools/github_activity.py --local avalon-os=D:/path/to/avalon-os`. When the token expires, generate a new one and replace the secret.
 
 **Contact form.** It posts to Formspree (`action="https://formspree.io/f/…"` on `#contact-form`). Messages carry a hidden `profile` field (`data` or `software`), so you know which side they came from.
 

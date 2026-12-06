@@ -78,6 +78,7 @@
 .notes-list a { display: flex; align-items: baseline; gap: 8px; padding: 3px 2px; text-decoration: none; font-size: 15px; white-space: nowrap; }
 .notes-list a:hover b { text-decoration: underline; }
 .ver { flex: none; padding: 0 5px; font-size: 12px; background: var(--ink); color: #fff; text-shadow: none; }
+.ver-rel { background: #e6bd4e; color: #1a1430; }   /* a release with a version number */
 .notes-list b { flex: none; color: var(--ink); }
 .msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
 .notes-foot { margin-top: 4px; font-size: 13px; color: var(--muted); }

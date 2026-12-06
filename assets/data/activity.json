@@ -2,9 +2,9 @@
  "user": "AlexPaisDev",
  "updated": "2026-12-06",
  "stats": {
-  "year": 133,
-  "streak": 5,
-  "activeDays": 31,
+  "year": 134,
+  "streak": 6,
+  "activeDays": 32,
   "best": 22
  },
  "calendar": [
@@ -710,10 +710,32 @@
   },
   {
    "date": "2026-12-06",
-   "count": 0
+   "count": 1
   }
  ],
  "notes": [
+  {
+   "repo": "AlexPaisDev.github.io",
+   "date": "2026-12-06",
+   "message": "Add the Arcade: personal projects as playable cartridges",
+   "url": "https://github.com/AlexPaisDev/AlexPaisDev.github.io/commit/23e6236866ac12a16a76fd305cc1254dea8054b6"
+  },
+  {
+   "repo": "Avalon OS",
+   "date": "2026-12-05",
+   "version": "2.8",
+   "message": "Research, audited and made easy to use",
+   "url": "software/#arcade",
+   "private": true
+  },
+  {
+   "repo": "Avalon OS",
+   "date": "2026-12-05",
+   "version": "2.7",
+   "message": "The battle is back over Agy's terminals",
+   "url": "software/#arcade",
+   "private": true
+  },
   {
    "repo": "ipixel",
    "date": "2026-12-01",
@@ -731,24 +753,6 @@
    "date": "2026-11-23",
    "message": "Add Patch notes panel with GitHub activity to the start page",
    "url": "https://github.com/AlexPaisDev/AlexPaisDev.github.io/commit/7021f7f91ece7b4da027cb08bd158578a282acf4"
-  },
-  {
-   "repo": "clawd-storm-guard",
-   "date": "2026-11-19",
-   "message": "Initial commit: Clawd Storm Guard",
-   "url": "https://github.com/AlexPaisDev/clawd-storm-guard/commit/35d827b0b711066039188cbdcf9f5555c8a02937"
-  },
-  {
-   "repo": "CustomHomePage",
-   "date": "2026-11-16",
-   "message": "Add Treasury: wishlist and expense tracker with the accountant",
-   "url": "https://github.com/AlexPaisDev/CustomHomePage/commit/7a21f7381d4d27a9253da78843aee2d4e2411e65"
-  },
-  {
-   "repo": "CustomHomePage",
-   "date": "2026-11-16",
-   "message": "Add tasks, export and reporting (Research phase 6)",
-   "url": "https://github.com/AlexPaisDev/CustomHomePage/commit/82fd64c14b9dee7e95598fe5f673e8949671a978"
   }
  ]
 }
