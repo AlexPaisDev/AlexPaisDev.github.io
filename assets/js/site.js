@@ -279,6 +279,76 @@
       '....k..k....',
       '............',
     ],
+    led: [
+      '............',
+      '............',
+      'kkkkkkkkkkkk',
+      'krkykekbkckk',
+      'kkkkkkkkkkkk',
+      'kckbkekykrkk',
+      'kkkkkkkkkkkk',
+      'kykrkckbkekk',
+      'kkkkkkkkkkkk',
+      '.....kk.....',
+      '...kkkkkk...',
+      '............',
+    ],
+    storm: [
+      '...kkkk.....',
+      '..kwwwwkk...',
+      '.kwwwwwwwk..',
+      'kwwwwwwwwwk.',
+      'kgggggggggk.',
+      '.kkkkkyykk..',
+      '.....yyk....',
+      '....yyk.....',
+      '...yyyyk....',
+      '.....yk.....',
+      '....yk......',
+      '...yk.......',
+    ],
+    search: [
+      '............',
+      '...kkkk.....',
+      '..kcccck....',
+      '.kcwcccck...',
+      '.kcccccck...',
+      '.kcccccck...',
+      '..kcccck....',
+      '...kkkkk....',
+      '.......kk...',
+      '........kk..',
+      '.........kk.',
+      '............',
+    ],
+    bot: [
+      '.....kk.....',
+      '.....kk.....',
+      '..kkkkkkkk..',
+      '.kggggggggk.',
+      '.kgccggccgk.',
+      '.kgccggccgk.',
+      '.kggggggggk.',
+      '.kggkkkkggk.',
+      '.kggggggggk.',
+      '..kkkkkkkk..',
+      '.kk......kk.',
+      '............',
+    ],
+    shield: [
+      '............',
+      '.kkkkkkkkkk.',
+      '.kyyyyyyyyk.',
+      '.kybbbbbbyk.',
+      '.kybbyybbyk.',
+      '.kybyccybyk.',
+      '.kybbyybbyk.',
+      '..kybbbbyk..',
+      '...kybbyk...',
+      '....kyyk....',
+      '.....kk.....',
+      '............',
+    ],
   };
   function pixelSvg(rows) {
     const w = Math.max(...rows.map(r => r.length)), h = rows.length;
@@ -332,7 +402,8 @@
     const BODY = ['.......LGGG.......', '.......GGGD.......', '...LG..GGGD..GD...', '..LGGGGGGGGGGGGD..', '..GVVVVVVVVVVVVD..', '..GVVVVVVVVVVVVD..', 'LGGVVVVVVVVVVVVDGD', 'LGGVVVVVVVVVVVVDGD', 'LGGVVVVVVVVVVVVDGD', 'LGDDDDDDDDDDDDDDGD'];
     const SHIELD = ['YYYYYYY', 'YNNNNNY', 'YNNYNNY', 'YNYCYNY', '.YYYYY.', '..YNY..', '...Y...'];
     const C = { L: '#f7dc84', G: '#e6bd4e', D: '#b2892c', V: '#141230', Y: '#e6bd4e', N: '#1b1a45', C: '#62e6f0', legO: '#efcd68', legI: '#a47d29', cape: '#2c4196', capeD: '#22327a', blade: '#f2f8ff', edge: '#9fd3ff', grip: '#7a5520', eye: '#6fdca0', eyeHi: '#d8ffe9' };
-    let f = 0, act = 'idle', tt = 0, sparks = [], timer = null;
+    const EYES = { ok: ['#6fdca0', '#d8ffe9'], sweat: ['#ffc857', '#fff4dc'], ko: ['#ff6b6b', '#ffe0e0'] };
+    let f = 0, act = 'idle', tt = 0, sparks = [], timer = null, mood = 'ok';
     const px = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
     function draw() {
       c.clearRect(0, 0, W, H);
@@ -347,7 +418,9 @@
       [[3, 4], [6, 7], [10, 11], [13, 14]].forEach(([a, b], i) => { const l = act === 'hop' && tt > 0 && tt < 6 && i % 2 ? 1 : 0; px(bx + a, by + 10, 1, 3 - l, C.legO); px(bx + b, by + 10, 1, 3 - l, C.legI); });
       BODY.forEach((row, ry) => { for (let i = 0; i < row.length; i++) if (row[i] !== '.') px(bx + i, by + ry, 1, 1, C[row[i]]); });
       const blink = f % 47 < 2;
-      [5, 11].forEach(a => { if (blink) { px(bx + a, by + 7, 2, 1, C.eye); return; } px(bx + a, by + 5, 2, 3, C.eye); px(bx + a, by + 5, 1, 1, C.eyeHi); });
+      const [eye, eyeHi] = EYES[mood];
+      [5, 11].forEach(a => { if (blink) { px(bx + a, by + 7, 2, 1, eye); return; } px(bx + a, by + 5, 2, 3, eye); px(bx + a, by + 5, 1, 1, eyeHi); });
+      if (mood !== 'ok') { const d = (f % 20) >> 2; px(bx + 17, by + 1 + d, 1, 2, '#9fd3ff'); }   // sweat drop
       SHIELD.forEach((row, ry) => { for (let i = 0; i < row.length; i++) if (row[i] !== '.') px(bx - 7 + i, by + 5 + ry, 1, 1, C[row[i]]); });
       const sx = bx + 19, top = by - 8 - lift;
       px(sx, top + 1, 1, 13, C.blade); px(sx + 1, top + 1, 1, 13, C.edge); px(sx, top, 1, 1, C.blade);
@@ -361,13 +434,18 @@
       clearInterval(timer); timer = null;
       if (en.isIntersecting && !reduced) timer = setInterval(() => { if (!document.hidden) step(); }, 100);
     }).observe(cv);
-    cv.addEventListener('click', e => {
-      e.preventDefault(); e.stopPropagation();
-      act = Math.random() < .5 ? 'hop' : 'cheer'; tt = 0;
+    function react(kind) {
+      act = kind || (Math.random() < .5 ? 'hop' : 'cheer'); tt = 0;
       if (act === 'cheer') for (let i = 0; i < 6; i++) sparks.push({ x: 4 + Math.random() * 32, y: 4 + Math.random() * 14, life: 10 + Math.random() * 8, col: i % 2 ? '#f7dc84' : '#62e6f0' });
       if (!timer) for (let i = 0; i < 24; i++) setTimeout(step, i * 100);
-    });
+    }
+    cv.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); react(); });
     draw();
+    return {
+      react,
+      /** 'ok' (green eyes), 'sweat' (amber, sweating) or 'ko' (red) */
+      setMood(m) { if (EYES[m] && m !== mood) { mood = m; draw(); } },
+    };
   }
   $$('canvas.guardian').forEach(makeGuardian);
 
@@ -446,6 +524,18 @@
       .then(d => { data = d; render(); listeners.push(render); })
       .catch(() => { /* no data: the panel just stays hidden */ });
   }
+
+  /* ---------------------------------------------------------------------
+     SiteKit — what other scripts (assets/js/arcade.js) can use from here
+     --------------------------------------------------------------------- */
+  window.SiteKit = {
+    lang: () => lang,                       // 'en' or 'pt'
+    onLang: fn => listeners.push(fn),       // called after every language switch
+    pick: o => (o && typeof o === 'object' && 'en' in o ? (lang === 'pt' && o.pt != null ? o.pt : o.en) : o),
+    icon: name => (ICONS[name] ? pixelSvg(ICONS[name]) : ''),
+    makeGuardian,
+    reduced,
+  };
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();

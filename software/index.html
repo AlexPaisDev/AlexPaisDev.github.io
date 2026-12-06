@@ -50,6 +50,7 @@
     <div class="bar-row">
       <a class="logo" href="#top">Alexandre Pais</a>
       <nav class="menu-h" aria-label="Main" data-spy>
+        <a href="#arcade" data-i18n="nav.arcade">Arcade</a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#quests" data-i18n="nav.exp">Experience</a>
         <a href="#projects" data-i18n="nav.proj">Projects</a>
@@ -69,6 +70,7 @@
     <!-- start menu (small screens) -->
     <nav class="win startmenu" id="startmenu" aria-label="Menu" data-i18n-attr="aria-label:menu">
       <ul class="menu-list">
+        <li><a href="#arcade" data-i18n="nav.arcade">Arcade</a></li>
         <li><a href="#about" data-i18n="nav.about">About</a></li>
         <li><a href="#quests" data-i18n="nav.exp">Experience</a></li>
         <li><a href="#projects" data-i18n="nav.proj">Projects</a></li>
@@ -124,6 +126,15 @@
       </div>
     </section>
     <div class="scene" aria-hidden="true"></div>
+
+    <!-- ============ ARCADE (personal projects you can try) ============
+         Drawn by assets/js/arcade.js; the projects and their texts are defined there.
+         data-default = the cartridge shown first on this side. -->
+    <section class="sec" id="arcade">
+      <h2 class="sec-tab"><span data-i18n="nav.arcade">Arcade</span><small data-i18n="arcade.sub">Play my projects</small></h2>
+      <div class="arcade" data-arcade data-default="ipixel"></div>
+      <noscript><p class="win">Avalon OS · iPixel Advance · Clawd Storm Guard · Claude Usage Buddy · AI agent for Discord: <a href="https://github.com/AlexPaisDev">github.com/AlexPaisDev</a></p></noscript>
+    </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="sec" id="about">
@@ -258,40 +269,8 @@
         <article class="win item reveal">
           <p class="p-tag"><span class="px-ic" data-px="server"></span><span data-i18n="p4.tag">Self-hosted · 2026</span></p>
           <h3 data-i18n="p4.title">Home server</h3>
-          <p data-i18n="p4.desc">A dedicated Ubuntu Server that I run and administer over SSH. I'm containerising my projects and services with Docker and Docker Compose, with isolated environments for development, testing and hosting.</p>
+          <p data-i18n="p4.desc">A dedicated Ubuntu Server that I run and administer over SSH. I'm containerising my projects and services with Docker and Docker Compose, with isolated environments for development, testing and hosting. It runs Avalon OS, the console-style OS in the Arcade.</p>
           <p class="q-gear"><span data-i18n="gear">Equipped</span> Linux · SSH · Docker · Compose</p>
-        </article>
-      </div>
-
-      <h3 class="sub-tab" data-i18n="tools.title">Personal tools</h3>
-      <p class="sub-intro" data-i18n="tools.intro">Outside work I build tools for myself and use them every day. These three are open source.</p>
-      <div class="items">
-        <article class="win item reveal">
-          <div class="thumb thumb-avalon" aria-hidden="true">
-            <svg viewBox="0 0 250 108"><defs><linearGradient id="av-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc84" /><stop offset=".55" stop-color="#e6bd4e" /><stop offset="1" stop-color="#b2892c" /></linearGradient></defs><path fill="url(#av-g)" d="M0 108 58 0l58 108zM66 0h118l-59 108zM134 108 192 0l58 108z" /><path fill="#b2892c" opacity=".45" d="M58 30 22 98h36zM125 72 94 14h31zM192 30 156 98h36z" /><g fill="#62e6f0"><circle cx="58" cy="72" r="7" /><circle cx="125" cy="36" r="7" /><circle cx="192" cy="72" r="7" /></g></svg>
-            <span lang="ja">アヴァロン</span>
-          </div>
-          <h3>Avalon OS &amp; Search</h3>
-          <p data-i18n="t1.desc">My browser home page, run as a tiny operating system. Its search queries several sources at once, merges results that point to the same page and ranks the ones found by more sources higher. Plus a tech feed, a monitor for my home-network services and my GitHub activity. No build step, no framework.</p>
-          <a class="pbtn pbtn-sm" href="https://github.com/AlexPaisDev/CustomHomePage" target="_blank" rel="noopener"><span data-i18n="code">View code</span></a>
-        </article>
-        <article class="win item reveal">
-          <div class="thumb thumb-buddy" aria-hidden="true">
-            <canvas class="guardian" width="40" height="30" title="Click me"></canvas>
-            <span class="meters"><span><em>5H</em><i style="--w:42%"></i></span><span><em>7D</em><i style="--w:68%"></i></span></span>
-          </div>
-          <h3>Claude Usage Buddy</h3>
-          <p data-i18n="t2.desc">An always-on-top Windows widget (Electron) that shows my Claude 5-hour and weekly usage limits. It reads the rate-limit data Claude Code hands to its status line, and a pixel guardian reacts as the limits get closer.</p>
-          <a class="pbtn pbtn-sm" href="https://github.com/AlexPaisDev/claude-usage-buddy" target="_blank" rel="noopener"><span data-i18n="code">View code</span></a>
-        </article>
-        <article class="win item reveal">
-          <div class="thumb thumb-bot" aria-hidden="true">
-            <span class="q">/ask what's new in Unity?</span>
-            <span class="a">Searching the web…</span>
-          </div>
-          <h3 data-i18n="t3.title">AI agent for Discord</h3>
-          <p data-i18n="t3.desc">A Discord bot in Python powered by the DeepSeek API. It streams its replies, keeps a memory per channel and calls tools (web search, page reading, GIF lookup) through function calling. Fully async, packaged with Docker for 24/7 hosting.</p>
-          <a class="pbtn pbtn-sm" href="https://github.com/AlexPaisDev/deepseek-discord-bot" target="_blank" rel="noopener"><span data-i18n="code">View code</span></a>
         </article>
       </div>
 
@@ -389,5 +368,6 @@
   <script src="../assets/js/i18n/pt-common.js" defer></script>
   <script src="../assets/js/i18n/pt-software.js" defer></script>
   <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/arcade.js" defer></script>
 </body>
 </html>

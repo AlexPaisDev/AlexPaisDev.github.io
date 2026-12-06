@@ -28,12 +28,14 @@ Alexandre_Pais_CV_*.pdf the four CVs (built by tools/cv, filenames are linked fr
 assets/css/pixel.css    the whole pixel interface + the two colour themes
 assets/css/home.css     layout of the start page only
 assets/js/site.js       behaviour for every page (language, menus, typewriter, icons, form…)
+assets/js/arcade.js     the Arcade: personal projects as playable cartridges (texts and demos inside)
 assets/js/i18n/         Portuguese text
   pt-common.js            shared by both sides
   pt-data.js              data side only
   pt-software.js          software side only
   pt-home.js              start page
 assets/img/             favicon, home-screen icon, link-preview image (og-image.png)
+assets/img/avalon/      Avalon OS screenshots for the Arcade tour (demo data only)
 assets/data/activity.json  GitHub activity for the start page's Patch notes (refreshed daily)
 
 tools/check_site.py     run after editing: missing translations, broken links, duplicate ids
@@ -52,6 +54,8 @@ cv-source/              editable .docx copies of the CVs (made by build_cvs.py, 
 **Change a text.** English is written directly in the HTML. Portuguese is in `assets/js/i18n/`, under the same key as the element's `data-i18n="…"` attribute. For example, `<p data-i18n="about.p1">…</p>` is `'about.p1': '…'` in `pt-data.js` or `pt-software.js`. Text that both sides share sits in `pt-common.js`. When you add a new text, give it a new `data-i18n` key and add the Portuguese line too.
 
 **Add a job.** On each side, copy one `<article class="win quest">` block in the *Quest log* section and edit it. The current job also gets the `active` class and the *Active* label.
+
+**The Arcade.** The section right after the hero on both sides shows the personal projects as cartridges you can play: an Avalon OS screenshot tour, a 64×16 LED strip you can type on or draw on (iPixel Advance), Lisbon's live IPMA weather warnings (Clawd Storm Guard), the Usage Buddy guardian reacting to sliders, and a replay of the Discord bot. Everything about it (texts in EN and PT, links, which demo each cartridge plays) is in the `CARTRIDGES` list at the top of `assets/js/arcade.js`. The `data-default` attribute on `<div data-arcade>` picks the cartridge each side opens on. Avalon OS is a private repository, so it has no code link, and its screenshots must only ever show demo data.
 
 **Add a project.** Copy an `<article class="win item">` block in *Projects*. The big one at the top is `win feature`. The small one-line list at the end is *Foundations*.
 

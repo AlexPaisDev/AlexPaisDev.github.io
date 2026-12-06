@@ -8,6 +8,8 @@
 window.I18N_PT = Object.assign(window.I18N_PT || {}, {
   /* navigation & buttons */
   'skip': 'Saltar para o conteúdo',
+  'nav.arcade': 'Arcada',
+  'arcade.sub': 'Experimenta os meus projetos',
   'nav.about': 'Sobre',
   'nav.exp': 'Experiência',
   'nav.proj': 'Projetos',
@@ -17,7 +19,6 @@ window.I18N_PT = Object.assign(window.I18N_PT || {}, {
   'save': 'Guardar CV',
   'menu': 'Menu',
   'hero.cta': 'Falar comigo',
-  'code': 'Ver código',
 
   /* ID card */
   'id.title': 'Cartão de identificação',
@@ -35,7 +36,6 @@ window.I18N_PT = Object.assign(window.I18N_PT || {}, {
   'rec.tab': 'Registos',
   'rec.sub': 'Formação &amp; línguas',
   'rec.edu': 'Formação',
-  'tools.title': 'Ferramentas pessoais',
   'found.title': 'Bases',
 
   /* quest log: labels and the roles described the same way on both sides */
@@ -60,12 +60,7 @@ window.I18N_PT = Object.assign(window.I18N_PT || {}, {
   'exp4.b4': 'Trabalhei numa equipa ágil com práticas DevOps, a garantir a fiabilidade do processamento distribuído de dados.',
   'exp5.when': 'Mar 2020 – Jun 2020',
 
-  /* personal tools & foundations */
-  'tools.intro': 'Fora do trabalho construo ferramentas para mim e uso-as todos os dias. Estas três são open source.',
-  't1.desc': 'A página inicial do meu browser, a funcionar como um pequeno sistema operativo. A pesquisa consulta várias fontes ao mesmo tempo, junta os resultados que apontam para a mesma página e dá prioridade aos que foram encontrados por mais fontes. Tem ainda um feed de tecnologia, monitorização dos serviços da rede de casa e a minha atividade no GitHub. Sem build nem frameworks.',
-  't2.desc': 'Um widget para Windows (Electron), sempre visível, que mostra os meus limites de utilização do Claude (5 horas e semanal). Lê os dados de rate limit que o Claude Code passa à sua status line, e um guardião em pixel art reage à medida que os limites se aproximam.',
-  't3.title': 'Agente de IA para Discord',
-  't3.desc': 'Um bot de Discord em Python com a API da DeepSeek. Responde em streaming, guarda memória por canal e usa ferramentas (pesquisa web, leitura de páginas, GIFs) através de function calling. Totalmente assíncrono e empacotado com Docker para funcionar 24/7.',
+  /* foundations */
   'arc0': '2.º lugar na Games For Good GameJam (IADE, 2022). Feito em 72 horas.',
   'arc1': 'Tower defense 3D em Unity com IA de inimigos, vagas e progressão por níveis.',
   'arc2': 'A biblioteca standard de C e o printf, reescritos de raiz na Piscine da 42.',

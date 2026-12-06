@@ -50,7 +50,7 @@ window.I18N_PT = Object.assign(window.I18N_PT || {}, {
   'play': 'Jogar no itch.io',
   'p4.tag': 'Self-hosted · 2026',
   'p4.title': 'Servidor caseiro',
-  'p4.desc': 'Um Ubuntu Server dedicado que administro por SSH. Estou a containerizar os meus projetos e serviços com Docker e Docker Compose, com ambientes isolados para desenvolvimento, testes e alojamento.',
+  'p4.desc': 'Um Ubuntu Server dedicado que administro por SSH. Estou a containerizar os meus projetos e serviços com Docker e Docker Compose, com ambientes isolados para desenvolvimento, testes e alojamento. É nele que corre o Avalon OS, o sistema em estilo consola que está na Arcada.',
 
   /* skills */
   'sk1': 'Linguagens',
